@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: var(--font-sans);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Cozy Animal Crossing-inspired surface styling */
+.ac-card {
+  background-color: #FDFBF3;
+  border: 3px solid #E5D9B8;
+  box-shadow:
+    0 12px 32px -8px rgba(58, 43, 24, 0.22),
+    0 2px 0 rgba(255, 255, 255, 0.9) inset;
+}
+
+.ac-dialogue {
+  background-color: #FFFDF6;
+  border: 3px solid #E7DCBC;
+  box-shadow:
+    0 14px 36px -6px rgba(52, 39, 22, 0.28),
+    0 3px 0 rgba(255, 255, 255, 0.95) inset;
+}
+
+.ac-button-primary {
+  background-color: #4E7A51;
+  color: #FFFDF6;
+  box-shadow: 0 4px 0 #37593A, 0 8px 18px rgba(55, 89, 58, 0.25);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.ac-button-primary:hover {
+  background-color: #446E47;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 #37593A, 0 10px 22px rgba(55, 89, 58, 0.28);
+}
+
+.ac-button-primary:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #37593A, 0 4px 10px rgba(55, 89, 58, 0.2);
+}
+
+.ac-button-sun {
+  background-color: #F2CC59;
+  color: #3E2F23;
+  box-shadow: 0 4px 0 #C79C2B, 0 8px 18px rgba(199, 156, 43, 0.3);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.ac-button-sun:hover {
+  background-color: #F6D56E;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 #C79C2B, 0 10px 22px rgba(199, 156, 43, 0.34);
+}
+
+.ac-button-sun:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #C79C2B, 0 4px 10px rgba(199, 156, 43, 0.22);
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(2deg);
+  }
+}
+
+@keyframes butterflyDrift {
+  0% {
+    transform: translate(0px, 0px) rotate(-4deg);
+  }
+  25% {
+    transform: translate(22px, -14px) rotate(5deg);
+  }
+  50% {
+    transform: translate(44px, 2px) rotate(-3deg);
+  }
+  75% {
+    transform: translate(18px, 12px) rotate(4deg);
+  }
+  100% {
+    transform: translate(0px, 0px) rotate(-4deg);
+  }
+}
+
+@keyframes wingFlap {
+  0%, 100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(0.38);
+  }
+}
+
+@keyframes bouquetPop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -25%) scale(0.55) rotate(-10deg);
+  }
+  65% {
+    opacity: 1;
+    transform: translate(-50%, -56%) scale(1.08) rotate(3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes caretBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 3.6s ease-in-out infinite;
+}
+
+.animate-butterfly {
+  animation: butterflyDrift 9s ease-in-out infinite;
+}
+
+.animate-wing {
+  animation: wingFlap 0.36s ease-in-out infinite;
+}
+
+.animate-bouquet-pop {
+  animation: bouquetPop 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-caret-bounce {
+  animation: caretBounce 1.1s ease-in-out infinite;
+}
+
+/* Soft custom scrollbar for modal */
+.cozy-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.cozy-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.cozy-scroll::-webkit-scrollbar-thumb {
+  background: #D8CCA8;
+  border-radius: 9999px;
+}
+.cozy-scroll::-webkit-scrollbar-thumb:hover {
+  background: #C2B389;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-butterfly,
+  .animate-wing,
+  .animate-caret-bounce {
+    animation: none;
+  }
+}
